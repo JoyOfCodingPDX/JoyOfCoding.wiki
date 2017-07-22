@@ -110,3 +110,19 @@ There is nothing new needed here.  We can continue to use the `StudentFileMailer
 
 ### Using Model/View/Presenter to implement the GUI
 
+The Model/View/Presenter (MVP) design pattern separates the code that works with an application's data and logic from the UI widgets that display the data and interact with the user.  MVP allows the UI to tested using lightweight unit tests because the majority of code is plain old Java.  Additionally, using a message bus allows the presenters to be decoupled so that they may be tested independently of each other.  This pattern takes some getting used to, but ultimately results in isolated components of logic than can be independently tested and evolved.
+
+Views are specified as an Java interface that has methods to modifying what is displayed in the UI and registering callbacks that are invoked when the user interacts with the UI.  For instance, the `SubmissionsView` which lists the names of the submissions might look something like this:
+
+```
+interface SubmissionsView {
+  void setSubmissionNames(List<String> submissionNames);
+  void setSubmissionNameSelectedListener(SubmissionNameSelectedListener listener);
+
+  interface SubmissionNameSelectedListener {
+    void onSubmissionNameSelected(String submissionName);
+  }
+}
+```
+
+The `SubmissionsPresenter` listens for a `SubmissionsLoaded` message and invokes the `View`'s `setSubmissionNames` method with the appropriate list of names.  When a submission name is selected, the `SubmissionPresenter` send a `SubmissionSelected` event/message on the message bus.
