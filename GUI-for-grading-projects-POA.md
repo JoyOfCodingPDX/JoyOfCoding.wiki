@@ -28,9 +28,27 @@ class TestCaseOutput {
 
 ## Test case output is converted into a format that is compatible with the project grader GUI
 
+Currently, the test cases are implemented using shell scripts that invoke `mvn` and `java` commands.  The output of these shell scripts is a text file that is human-readable.  Ideally, the tool that runs the test cases would output a file in a format (XML?) that could be easily read by the project grader GUI.
+
+However, changing the way tests are execute could be fraught with error and could take a lot of time to implement.
+
+As a first step, let's implement a tool that parses the text file outputted by the current scripts and converts them into file format that is compatible with the project grader GUI.
+
+_Does someone want to design an XML DTD or Schema for the project submission objects?_
+
 ## Grader transfers test case output files to his/her local machine
 
+We still want to execute the test cases for the project submissions on the PSU Linux machines because the provide an environment that is consistent and is available to everyone involved in the course.  However, a thick GUI client cannot be run efficiently on a remote machine.  Therefore, the submission grading program must be run on the Grader's local machine.
+
+So, how do the test case output files get from the PSU machines to the Grader's local machine?  The project submission test case output files contain sensitive information and we don't want to expose them via HTTP.  We could use a tool like `scp`, but it would be really nice if they were under version control so that we go back and look up older versions of the project output.  That way, when a student resubmits, we can compare the output of their current submission with previous submissions.  However, VCS tools like Subversion or Git require that a server run in order to check out and check in file.
+
+There is another option (from the 1990s!): CVS.  CVS is an old-school version control system that uses ssh to send files between a checkout and a repository.  The CVS repository can reside on the CS Department's Linux machines on the Grader's account.  Since the Graders can ssh to this account, they will be able to check out the CVS repository onto their local machine.  Once the submissions have been scored, the Grader can commit the changed submission files back to the repository using CVS.
+
 ## Grader uses project grader GUI to review and assign grades to projects
+
+Once the project submission files with test case output have been transferred to the Grader's local machine, he or she can launch the project scoring GUI.  The user interface will look something like this:
+
+![](https://user-images.githubusercontent.com/5677583/28354898-825eb0b2-6c16-11e7-8920-83df19357266.png)
 
 ### Grader views all project submissions
 
