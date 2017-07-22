@@ -12,6 +12,7 @@ class ProjectSubmission {
   DateTime gradingTime;  // When the submission was graded
   double maxScore;
   double score;  // Can't exceed maxScore
+  String graderComment;
 
   List<TestCaseOutput> testCases;
 }
@@ -23,6 +24,13 @@ class TestCaseOutput {
   List<TestCaseFile> filesBeforeTestIsRun;
   String programOutput;
   List<TestCaseFile> filesAfterTestIsRun;
+  double pointsDeducted;  // Number of points lost due to the behavior of this test case
+  String graderComment;  // 
+}
+
+class TestCaseFile {
+  String fileName;
+  String fileContents;
 }
 ```
 
@@ -52,16 +60,47 @@ Once the project submission files with test case output have been transferred to
 
 ### Grader views all project submissions
 
+The Grader can view a list of all project submissions.  The id of the student is listed.
+
+Until a project submission is graded (that is, assigned a score), it is displayed in *bold* in the list to draw attention to the fact that requires action.
+
+Clicking on a submission displays the test cases in that submission and details about the first test case.
+
 ### Grader views output of a project submission's test case
+
+The Grader can view a list of the (short) names for the test cases in the selected submission.
+
+In addition to the name, the Grader can easily see how many points (likely portion of a point) was deducted from the overall grade because of the behavior of that test case.
+
+When the name of the test case is clicked, details about the test cases are displayed.
 
 ### Grader records the number of points deducted for a test case
 
+The Grader is able to view all of the information about a test case and the output of the program when the test case was exercise.  From this information, the Grader is able specify a number of points (likely a portion of a point) that should be deducted from the submission's score.  The Grader is also able to make a comment that is specific to that test case.
+
+The Grader can easily advance to the next test case in the submission.
+
 ### Grader assigns a total score for the submission
 
+Once the Grader has scored all of the test cases, he or she can assigned an overall score for the project.  By default, this value is computed to be the maximum score for the project minus the sum of all of the points that were deducted because of the behavior of the test cases.  The Grader may also choose to enter a particular overall score that differs from the sum.
+
+The Grader may also comment on the overall submission.
+
+The Grader can easily advance to the next un-scored project submission.
+
 ### Scoring information is saved to the submission output file
+
+When a score is assigned to a project submission, the score and any other information that has been provided by the Grader is written back to the file that describes the submission.
 
 ### Submission files are transferred back to a PSU machine
 
 ### Human-readable grade reports are generated from submission output file
 
 ### Grade report is emailed to the student who submitted it
+
+## Design and implementation considerations
+
+### A tool to convert today's .out file to an .xml file
+
+### Using Model/View/Presenter to implement the GUI
+
