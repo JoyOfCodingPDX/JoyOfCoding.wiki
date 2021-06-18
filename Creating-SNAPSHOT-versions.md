@@ -17,5 +17,5 @@ This is just a search-and-replace in IntelliJ.
 To get started quickly, I just deploy the SNAPSHOT artifacts (especially, the POMs) without running tests:
 
 ```
-
+$ mvn -Darchetype.test.skip=true -DskipITs -DskipTests deploy
 ```
