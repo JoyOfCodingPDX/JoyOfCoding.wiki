@@ -19,3 +19,13 @@ To get started quickly, I just deploy the SNAPSHOT artifacts (especially, the PO
 ```
 $ mvn -Darchetype.test.skip=true -DskipITs -DskipTests deploy
 ```
+
+## Wait for the deployed release artifacts to make it Maven Central
+
+After the SNAPSHOT versions of the artifacts are satisfactory, the SNAPSHOT version should be replaced with the release version.  Go ahead and deploy them.
+
+Before you commit the release versions to GitHub, you'll need to wait for the artifacts to be mirrored in Maven Central:
+
+https://repo.maven.apache.org/maven2/io/github/davidwhitlock/cs410J/cs410j/
+
+Otherwise, the archetypes won't build on the Continuous Integration server and other machines (like the PSU machines) that don't have the release version of the artifacts in their local Maven cache/repository.
