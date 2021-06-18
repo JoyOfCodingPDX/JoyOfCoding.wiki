@@ -1,0 +1,21 @@
+Starting in the Summer of 2021, I started using semantic versioning for the Maven artifacts for the course.  Semantic versioning is required for Sonartype and deploying to Maven central.  It's also the right thing to do.
+
+But you can only upload a particular version of an artifact to Maven central once, so as I had to start using SNAPSHOT versions while I'm developing changes that will eventually go into a released version.
+
+Because I've got so many artifacts in one GitHub repository and the tree of Maven projects is so big, the process for doing SNAPSHOT versions is a little tricky.
+
+Here's what I've learned.
+
+## Replace all of occurrences of the current release version with the a SNAPSHOT version of the next version
+
+Because of the project hierarchy and the fact that I often have to deploy all of the artifacts (especially when I want to make a change to the topmost pom.xml), it's easier just to update every artifact (and the first-party dependencies on the old version).
+
+This is just a search-and-replace in IntelliJ.
+
+## Deploy the snapshot artifacts without running tests
+
+To get started quickly, I just deploy the SNAPSHOT artifacts (especially, the POMs) without running tests:
+
+```
+
+```
