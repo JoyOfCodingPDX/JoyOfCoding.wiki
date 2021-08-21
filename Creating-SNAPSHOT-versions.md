@@ -20,6 +20,32 @@ To get started quickly, I just deploy the SNAPSHOT artifacts (especially, the PO
 $ mvn -Darchetype.test.skip=true -DskipITs -DskipTests deploy
 ```
 
+## Enable Archetypes to use SNAPSHOT versions
+
+Because SNAPSHOT artifacts are deployed to a different Maven repository, the following must be added to the first archetype project to be built so that the integration tests can download the dependencies of the projects instantiated from the archetype.
+
+In `projects-parent/archetypes-parent/student-archetype/src/main/resources/archetype-resources/pom.xml`
+
+```
+  <repositories>
+    <repository>
+      <id>maven-snapshots</id>
+      <url>https://s01.oss.sonatype.org/content/repositories/snapshots</url>
+      <layout>default</layout>
+      <releases>
+        <enabled>false</enabled>
+      </releases>
+      <snapshots>
+        <enabled>true</enabled>
+      </snapshots>
+    </repository>
+  </repositories>
+```
+
+## Deploy the SNAPSHOT builds of the java-koans project
+
+Before the `java-koans` archetype will build (in GitHub CI), the SNAPSHOT version of the `koans-lib` must be deployed.
+
 ## Wait for the deployed release artifacts to make it Maven Central
 
 After the SNAPSHOT versions of the artifacts are satisfactory, the SNAPSHOT version should be replaced with the release version.  Go ahead and deploy them.
