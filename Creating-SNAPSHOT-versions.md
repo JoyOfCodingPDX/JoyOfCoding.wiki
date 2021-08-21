@@ -24,7 +24,7 @@ $ mvn -Darchetype.test.skip=true -DskipITs -DskipTests deploy
 
 Because SNAPSHOT artifacts are deployed to a different Maven repository, the following must be added to the first archetype project to be built so that the integration tests can download the dependencies of the projects instantiated from the archetype.
 
-In `projects-parent/archetypes-parent/student-archetype/src/main/resources/archetype-resources/pom.xml`
+In `projects-parent/archetypes-parent/student-archetype/src/main/resources/archetype-resources/pom.xml` and `projects-parent/archetypes-parent/java-koans-archetype/src/main/resources/archetype-resources/pom.xml`
 
 ```
   <repositories>
