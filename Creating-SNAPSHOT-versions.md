@@ -63,3 +63,5 @@ There's a bit of a dance to deploy all of the dependencies in the right order.
    * Revert the changes to the archetype projects (all changes underneath `archetypes-parent`)
       * The tests for the archetype projects won't build with release dependencies until the release artifacts are available in Maven Central
    * Deploy the release artifacts (for everything except the archetypes) using `mvn clean deploy` from the top-level directory
+   * Wait for the released artifacts to be available in Maven Central:
+      * https://repo.maven.apache.org/maven2/io/github/davidwhitlock/cs410J/cs410j/
