@@ -55,3 +55,11 @@ Before you commit the release versions to GitHub, you'll need to wait for the ar
 https://repo.maven.apache.org/maven2/io/github/davidwhitlock/cs410J/cs410j/
 
 Otherwise, the archetypes won't build on the Continuous Integration server and other machines (like the PSU machines) that don't have the release version of the artifacts in their local Maven cache/repository.
+
+## Promoting SNAPSHOT versions to released versions
+
+There's a bit of a dance to deploy all of the dependencies in the right order.
+   * In the PortlandStateJava repository, replace all text occurrences of the SNAPSHOT version (e.g. 2022.0.0-SNAPSHOT) with the release version (e.g. 2022.0.0)
+   * Revert the changes to the archetype projects (all changes underneath `archetypes-parent`)
+      * The tests for the archetype projects won't build with release dependencies until the release artifacts are available in Maven Central
+   * Deploy the release artifacts (for everything except the archetypes) using `mvn clean deploy` from the top-level directory
