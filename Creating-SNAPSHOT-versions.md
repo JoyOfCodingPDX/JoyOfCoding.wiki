@@ -65,3 +65,6 @@ There's a bit of a dance to deploy all of the dependencies in the right order.
    * Deploy the release artifacts (for everything except the archetypes) using `mvn clean deploy` from the top-level directory
    * Wait for the released artifacts to be available in Maven Central:
       * https://repo.maven.apache.org/maven2/io/github/davidwhitlock/cs410J/cs410j/
+   * Update the version of the `java-koans` artifacts and deploy them using `mvn clean deploy`
+   * Update the version of the projects in `archetypes-parent` and deploy them using `mvn clean deploy`
+   * Update the versions of artifacts in the `PortlandStateJavaGettingStarted` repository to reference the new version of the archetypes
