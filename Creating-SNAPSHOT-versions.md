@@ -63,7 +63,7 @@ There's a bit of a dance to deploy all of the dependencies in the right order.
       * This is the time to get rid of the `<repository><snapshots>` in `pom.xml` files
       * At one point, I thought we could revert the version changes in just the archetype projects.  However, it looks like when a project hierarchy contains a mix of SNAPSHOT and non-SNAPSHOT versions, only the SNAPSHOT versions actually get deployed.
       * So, all of the versions need to deployed in one fell swoop.  And you need to not run tests so that 1) it's fast and 2) the archetype project integration tests don't run (because they'll fail because the dependent artifacts aren't in Maven central yet)
-      * `$ mvn -Darchetype.test.skip=true -DskipITs -DskipTests deploy`
+      * `$ mvn -Darchetype.test.skip=true -DskipITs -DskipTests clean deploy`
    * Wait for the released artifacts to be available in Maven Central:
       * https://repo.maven.apache.org/maven2/io/github/davidwhitlock/cs410J/cs410j/
    * Update the version of the `java-koans` artifacts, commit them to GitHub, and deploy them using `mvn clean deploy`
