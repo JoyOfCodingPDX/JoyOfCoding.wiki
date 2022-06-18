@@ -12,6 +12,19 @@ Because of the project hierarchy and the fact that I often have to deploy all of
 
 This is just a search-and-replace in IntelliJ.
 
+## Add a snapshot repository declaration to the top-level pom.xml
+
+Add a `<snapshotRepository>` declaration at the end of the top-level `pom.xml` so that SNAPSHOT artifacts can be uploaded to the snapshot repository.
+
+```
+    <snapshotRepository>
+      <id>ossrh</id>
+      <url>https://s01.oss.sonatype.org/content/repositories/snapshots</url>
+    </snapshotRepository>
+```
+
+This declaration should be removed before release artifacts are published.
+
 ## Deploy the snapshot artifacts without running tests
 
 To get started quickly, I just deploy the SNAPSHOT artifacts (especially, the POMs) without running tests:
