@@ -65,7 +65,7 @@ After the SNAPSHOT versions of the artifacts are satisfactory, the SNAPSHOT vers
 
 Before you commit the release versions to GitHub, you'll need to wait for the artifacts to be mirrored in Maven Central:
 
-https://repo.maven.apache.org/maven2/io/github/davidwhitlock/cs410J/cs410j/
+https://repo.maven.apache.org/maven2/io/github/davidwhitlock/joy/joy/
 
 Otherwise, the archetypes won't build on the Continuous Integration server and other machines (like the PSU machines) that don't have the release version of the artifacts in their local Maven cache/repository.
 
