@@ -83,3 +83,15 @@ There's a bit of a dance to deploy all of the dependencies in the right order.
    * Commit the changes to the `JoyOfCoding` repository and push them to GitHub
       * Make sure that the CI build is successful
    * Update the versions of artifacts in the `GettingStarted` repository to reference the new version of the archetypes
+
+## Extend expiration date of signing keys every couple of years
+
+If the jar signing step fails while running a `mvn deploy`, it might be due to the fact that the signing key has expired.
+
+```
+[INFO] Signer 'gpg' is signing 4 files with key default
+gpg: no default secret key: No secret key
+gpg: signing failed: No secret key
+```
+
+Follow the steps on https://central.sonatype.org/publish/requirements/gpg/#dealing-with-expired-keys to update the expiration date on the signing key.
