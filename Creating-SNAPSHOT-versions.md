@@ -84,7 +84,7 @@ There's a bit of a dance to deploy all of the dependencies in the right order.
       * Make sure that the CI build is successful
    * Update the versions of artifacts in the `GettingStarted` repository to reference the new version of the archetypes
 
-After release artifacts have been deployed, they must be approved in order to be visible in Maven Central: https://central.sonatype.com/publishing/deployments
+After release artifacts have been deployed, they must be approved in order to be visible in Maven Central: https://central.sonatype.com/publishing/deployments.  Refresh the page after a couple of minutes to make sure the status of the artifacts go from "Publishing" to "Published".
 
 ## Extend expiration date of signing keys every couple of years
 
