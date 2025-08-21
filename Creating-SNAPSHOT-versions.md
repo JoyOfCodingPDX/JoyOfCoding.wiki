@@ -42,9 +42,9 @@ In `projects-parent/archetypes-parent/student-archetype/src/main/resources/arche
 ```
   <repositories>
     <repository>
-      <id>maven-snapshots</id>
-      <url>https://s01.oss.sonatype.org/content/repositories/snapshots</url>
-      <layout>default</layout>
+      <name>Central Portal Snapshots</name>
+      <id>central-portal-snapshots</id>
+      <url>https://central.sonatype.com/repository/maven-snapshots/</url>
       <releases>
         <enabled>false</enabled>
       </releases>
@@ -72,8 +72,8 @@ Otherwise, the archetypes won't build on the Continuous Integration server and o
 ## Promoting SNAPSHOT versions to released versions
 
 There's a bit of a dance to deploy all of the dependencies in the right order.
-   * In the JoyOfCoding repository, replace all text occurrences of the SNAPSHOT version (e.g. 2022.0.0-SNAPSHOT) with the release version (e.g. 2022.0.0)
-      * This is the time to get rid of the `<repository><snapshots>` in `pom.xml` files
+   * In the JoyOfCoding repository, replace all text occurrences of the SNAPSHOT version (e.g. 1.2.3-SNAPSHOT) with the release version (e.g. 1.2.3)
+      * This is the time to get rid of the `<repository><snapshots>` in `pom.xml` files.  Be sure to perform a **case-sensitive** search and replace of `-SNAPSHOT` because `-snapshot` appears in the URL for the snapshot repository.
       * At one point, I thought we could revert the version changes in just the archetype projects.  However, it looks like when a project hierarchy contains a mix of SNAPSHOT and non-SNAPSHOT versions, only the SNAPSHOT versions actually get deployed.
       * So, all of the versions need to deployed in one fell swoop.  And you need to not run tests so that 1) it's fast and 2) the archetype project integration tests don't run (because they'll fail because the dependent artifacts aren't in Maven central yet)
       * `$ mvn -Darchetype.test.skip=true -DskipITs -DskipTests clean deploy`
