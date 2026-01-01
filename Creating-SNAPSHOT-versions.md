@@ -77,14 +77,13 @@ There's a bit of a dance to deploy all of the dependencies in the right order.
       * At one point, I thought we could revert the version changes in just the archetype projects.  However, it looks like when a project hierarchy contains a mix of SNAPSHOT and non-SNAPSHOT versions, only the SNAPSHOT versions actually get deployed.
       * So, all of the versions need to deployed in one fell swoop.  And you need to not run tests so that 1) it's fast and 2) the archetype project integration tests don't run (because they'll fail because the dependent artifacts aren't in Maven central yet)
       * `$ mvn -Darchetype.test.skip=true -DskipITs -DskipTests clean deploy`
+   * After release artifacts have been deployed, they must be approved in order to be visible in Maven Central: https://central.sonatype.com/publishing/deployments.  Refresh the page after a couple of minutes to make sure the status of the artifacts go from "Publishing" to "Published".
    * Wait for the released artifacts to be available in Maven Central:
       * https://repo.maven.apache.org/maven2/io/github/davidwhitlock/joy/joy/
    * Update the version of the `java-koans` artifacts, commit them to GitHub, and deploy them using `mvn clean deploy`
    * Commit the changes to the `JoyOfCoding` repository and push them to GitHub
       * Make sure that the CI build is successful
    * Update the versions of artifacts in the `GettingStarted` repository to reference the new version of the archetypes
-
-After release artifacts have been deployed, they must be approved in order to be visible in Maven Central: https://central.sonatype.com/publishing/deployments.  Refresh the page after a couple of minutes to make sure the status of the artifacts go from "Publishing" to "Published".
 
 ## Extend expiration date of signing keys every couple of years
 
